@@ -1,0 +1,50 @@
+---
+- name: Create squid_exporter group
+  group:
+    name: "{{ squid_exporter_group }}"
+    system: true
+    state: present
+
+- name: Create squid_exporter user
+  user:
+    name: "{{ squid_exporter_user }}"
+    group: "{{ squid_exporter_group }}"
+    shell: /sbin/nologin
+    system: true
+    create_home: false
+    state: present
+
+- name: Download squid_exporter binary
+  get_url:
+    url: "https://github.com/boynux/squid-exporter/releases/download/v{{ squid_exporter_version }}/squid-exporter-linux-amd64"
+    dest: "{{ squid_exporter_install_dir }}/squid_exporter"
+    owner: root
+    group: root
+    mode: "0755"
+  notify: restart squid_exporter
+
+- name: Deploy squid_exporter systemd service
+  template:
+    src: squid_exporter.service.j2
+    dest: /etc/systemd/system/squid_exporter.service
+    owner: root
+    group: root
+    mode: "0644"
+  notify:
+    - reload systemd
+    - restart squid_exporter
+
+- name: Open firewall port for squid_exporter
+  firewalld:
+    port: "{{ squid_exporter_port }}/tcp"
+    permanent: true
+    state: enabled
+    immediate: true
+  ignore_errors: true
+
+- name: Enable and start squid_exporter
+  systemd:
+    name: squid_exporter
+    enabled: true
+    state: started
+    daemon_reload: true

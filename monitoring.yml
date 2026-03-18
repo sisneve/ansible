@@ -1,0 +1,12 @@
+---
+- name: Install and configure Prometheus
+  hosts: prometheus
+  become: true
+  roles:
+    - role: prometheus
+
+- name: Install and configure Squid Exporter
+  hosts: squid
+  become: true
+  roles:
+    - role: squid_exporter

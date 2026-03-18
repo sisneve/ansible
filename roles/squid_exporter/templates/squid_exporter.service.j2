@@ -1,0 +1,18 @@
+[Unit]
+Description=Squid Prometheus Exporter
+After=network-online.target squid.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User={{ squid_exporter_user }}
+Group={{ squid_exporter_group }}
+ExecStart={{ squid_exporter_install_dir }}/squid_exporter \
+  -squid-hostname {{ squid_exporter_squid_host }} \
+  -squid-port {{ squid_exporter_squid_port }} \
+  -listen {{ squid_exporter_port }}
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

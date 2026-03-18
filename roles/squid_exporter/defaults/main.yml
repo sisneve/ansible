@@ -1,0 +1,8 @@
+---
+squid_exporter_version: "1.10.0"
+squid_exporter_user: squid_exporter
+squid_exporter_group: squid_exporter
+squid_exporter_install_dir: /usr/local/bin
+squid_exporter_port: 9301
+squid_exporter_squid_host: localhost
+squid_exporter_squid_port: 3128
