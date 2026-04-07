@@ -1,12 +1,10 @@
 ---
-# Prometheus
-prometheus_version: "2.53.0"
-prometheus_user: prometheus
-prometheus_group: prometheus
-prometheus_install_dir: /usr/local/bin
-prometheus_config_dir: /etc/prometheus
-prometheus_data_dir: /var/lib/prometheus
-prometheus_port: 9090
+# Node Exporter
+node_exporter_version: "1.8.2"
+node_exporter_user: node_exporter
+node_exporter_group: node_exporter
+node_exporter_install_dir: /usr/local/bin
+node_exporter_port: 9100
 
 # Squid Exporter
 squid_exporter_version: "1.10.0"

@@ -1,12 +1,7 @@
 ---
-- name: Install and configure Prometheus
-  hosts: prometheus
+- name: Install Node Exporter and Squid Exporter
+  hosts: servers
   become: true
   roles:
-    - role: prometheus
-
-- name: Install and configure Squid Exporter
-  hosts: squid
-  become: true
-  roles:
+    - role: node_exporter
     - role: squid_exporter
